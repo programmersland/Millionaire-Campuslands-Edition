@@ -1,0 +1,414 @@
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #0c0f20;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0px;
+    margin: 0;
+    /* --- NEW BACKGROUND IMAGE STYLES --- */
+    background: url('background.jpg') no-repeat center center fixed; 
+    -webkit-background-size: cover; /* For Safari/Chrome */
+    -moz-background-size: cover;    /* For Firefox */
+    -o-background-size: cover;      /* For Opera */
+    background-size: cover;         /* Standard property */
+    /* --- END NEW BACKGROUND IMAGE STYLES --- */
+}
+.game-container {
+    width: 95%;
+    max-width: 1200px; 
+    padding: 25px;
+    background-color: #1a1f33; 
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    display: grid;
+    grid-template-areas:
+        "top top"        
+        "main ladder"    
+        "control control";
+
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    align-items: start; 
+    min-height: 80vh; 
+    .main-content, .prize-ladder, .control-panel
+    align-self: start;
+}
+
+.top-row {
+    grid-area: top;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.main-content {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+}
+
+.control-panel { 
+    grid-area: control; /* Spans the full width beneath main/ladder */
+    text-align: center;
+    padding: 10px 0;
+    
+    /* NEW: Ensures control elements align to the left within their block */
+    text-align: left;
+}
+
+.status-panel {
+    text-align: right;
+}
+#level-display { margin: 0; font-size: 1.5em; color: gold; }
+#prize-display { margin: 0; font-size: 1.2em; color: #ccc; }
+
+.lifelines-panel {
+    display: flex;
+    gap: 15px;
+}
+
+.lifeline-btn {
+ padding: 8px 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+    background-color: #00aa00;
+    color: #fff;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+
+.lifeline-btn:hover:not([disabled]) {
+    background-color: #008800;
+    border-color:#00cc00;
+}
+
+.lifeline-btn[disabled] {
+    background-color: #aa0000;
+    color: #fff;
+    border-color: #ff0000;
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.question-area {
+    background-color: #2a2e40;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    text-align: center;
+    border: 2px solid gold;
+    line-height: 1.4;
+}
+
+.answer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.answer-btn {
+    padding: 15px 20px;
+    font-size: 1.1em;
+    background-color: #3b3f55; 
+    color: #fff;
+    border: 3px solid #5a5f7f;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    text-align: left;
+}
+
+.answer-btn:hover:not(.correct):not(.incorrect):not([disabled]) {
+    background-color: #5a5f7f;
+}
+
+.answer-btn.correct {
+    background-color: #00aa00; 
+    border-color: #00ff00;
+}
+
+.answer-btn.incorrect {
+    background-color: #aa0000; 
+    border-color: #ff0000;
+}
+
+.answer-btn[disabled] {
+    opacity: 0.5;
+}
+
+#feedback {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+#next-q-btn {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    background-color: gold;
+    color: #1a1f33;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.prize-ladder {
+    grid-area: ladder;
+    border: 2px solid #5a5f7f;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #2a2e40;
+    display: flex;
+    flex-direction: column-reverse;
+    width: 100%;
+}
+
+.ladder-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 2px 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.ladder-level {
+    font-weight: bold;
+}
+
+.ladder-item.active {
+    background-color: #ff9900;
+    color: #1a1f33;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+.ladder-item.safe {
+    color: #00ff00;
+}
+
+.poll-results, .phone-result {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #5a5f7f;
+    border-radius: 5px;
+    text-align: left;
+    background-color: #3b3f55;
+    display: none;
+}
+
+.poll-bar-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.poll-bar-label {
+    width: 20px;
+    font-weight: bold;
+}
+
+.poll-bar {
+    flex-grow: 1;
+    height: 15px;
+    margin-left: 10px;
+    background-color: #1f2233;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.poll-fill {
+    height: 100%;
+    background-color: #00c0ff;
+    transition: width 0.5s ease-in-out;
+}
+
+.poll-percentage {
+    margin-left: 5px;
+    font-size: 0.9em;
+}
+
+.phone-result {
+    font-style: italic;
+    color: #fff;
+}
+.game-footer {
+    grid-area: control; /* Reuse the control area to keep it anchored */
+    grid-column: 1 / -1; /* Make it span all columns */
+    padding-top: 20px;
+    text-align: center;
+    border-top: 1px solid #3b3f55; /* Separator line */
+    margin-top: 10px;
+}
+/* Re-style the button for its new container */
+#next-q-btn {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    background-color: gold;
+    color: #1a1f33;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    /* Remove any margins that interfere with the centering */
+    margin-top: 0; 
+}
+css
+/* --- Header Styling --- */
+.game-header {
+    width: 85%;
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    background-color: #0c0f20; /* Same as the body background */
+}
+
+.game-header h1 {
+    font-size: 2.5em;
+    color: gold; /* Use the classic gold color */
+    margin: 10px 0 0 0;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.header-logo {
+    max-width: 150px; /* Adjust this size to make your logo bigger or smaller */
+    height: auto;
+    display: block; /* Ensures centering works correctly */
+    margin: 0 auto;
+}
+/* Container for the logo and title to keep them centered and within bounds */
+.game-header-content {
+    max-width: 1200px; /* Limits the content width to match the game panel below */
+    margin: 0 auto; /* Centers the content block */
+    padding: 0 20px; /* Add some horizontal padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* --- INTRO SCREEN STYLING --- */
+#intro-screen {
+    position: fixed; /* Ensures it covers the entire window */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000; /* Solid black background */
+    z-index: 9999; /* Ensure it's on top of everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#intro-video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.skip-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: #f3d43d; /* Gold/Yellow */
+    color: #0c0f20;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 10000;
+}
+
+/* --- Final Answer Confirmation Modal Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10001; /* Must be higher than everything else */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #1a1f33;
+    margin: 15% auto; /* Center vertically and horizontally */
+    padding: 30px;
+    border: 3px solid gold;
+    width: 80%;
+    max-width: 450px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+#confirm-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.confirm-btn {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    flex-grow: 1;
+}
+
+.yes-btn {
+    background-color: #00aa00; /* Green for Yes */
+    color: white;
+}
+
+.no-btn {
+    background-color: #aa0000; /* Red for No */
+    color: white;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+.stats-row {
+    background: #2a2e40;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+.stats-level {
+    color: gold;
+    font-weight: bold;
+}
+.stats-count {
+    font-weight: bold;
+}

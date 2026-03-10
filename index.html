@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Wants to be a Millionaire? Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="game-header">
+        <img src="logo.png" alt="Campuslands Logo" class="header-logo">
+ 
+    </header>
+<div id="intro-screen">
+        <video id="intro-video" src="intro_video.mp4" playsinline muted preload="auto" controls>
+            Your browser does not support the video tag.
+        </video>
+        <button id="skip-intro" class="skip-btn">SKIP INTRO</button>
+    </div>    
+</div>
+    <div class="game-container">
+        <div class="top-row">
+            <div class="lifelines-panel">
+                <button id="lifeline-5050" class="lifeline-btn" data-lifeline="5050">
+                    ✂️ 50:50
+                </button>
+                <button id="lifeline-phone" class="lifeline-btn" data-lifeline="phone">
+                    📞 Phone a Friend
+                </button>
+                <button id="lifeline-audience" class="lifeline-btn" data-lifeline="audience">
+                    👥 Ask the Audience
+                </button>
+            </div>
+
+            <div class="top-center-logo">
+                <img src="center_logo.png" alt="Center Logo" class="center-logo-img">
+            </div>
+            <div class="status-panel">
+                <button id="stats-btn" class="lifeline-btn" data-lifeline="stats" style="background-color: #0066cc; border-color: #0099ff; font-size: 0.85em;">
+        📊 Stats
+    </button>
+                <h2 id="level-display">Level: 1</h2>
+                <h3 id="prize-display">Prize: $100</h3>
+            </div>
+        </div>
+
+<div class="main-content">
+            <div class="question-area">
+                <p id="question-text">Loading game...</p>
+            </div>
+
+            <div class="answer-grid">
+                <button class="answer-btn" data-option="A">A: <span id="option-A"></span></button>
+                <button class="answer-btn" data-option="B">B: <span id="option-B"></span></button>
+                <button class="answer-btn" data-option="C" style="clear: both;">C: <span id="option-C"></span></button>
+                <button class="answer-btn" data-option="D">D: <span id="option-D"></span></button>
+            </div>
+            
+            <div class="feedback-area">
+                <p id="feedback"></p>
+                <div id="audience-poll" class="poll-results"></div>
+                <div id="phone-result" class="phone-result"></div>
+            </div>
+        </div>
+        
+        <div class="bottom-row">
+            <div id="prize-ladder" class="prize-ladder">
+                </div>
+        </div>
+
+    </div>
+    
+    <div class="game-footer">
+        <button id="next-q-btn">Start Game / Next Question</button>
+    </div>
+<audio id="bg-music" src="bg_music.mp3" loop preload="auto"></audio>
+    <audio id="thinking-music" src="thinking_music.mp3" loop preload="auto"></audio>
+    <audio id="correct-sound" src="correct_answer.mp3" preload="auto"></audio>
+    <audio id="incorrect-sound" src="incorrect_loss.mp3" preload="auto"></audio>
+
+    <audio id="start-game-sound" src="start_game.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+    
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <p id="confirm-text">Is this your final answer?</p>
+            <div class="modal-buttons">
+                <button id="confirm-yes" class="confirm-btn yes-btn">Yes, Final Answer</button>
+                <button id="confirm-no" class="confirm-btn no-btn">No, Go Back</button>
+            </div>
+        </div>
+    </div>
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: gold; margin-top: 0;">Question Pool Stats (Levels 1-15)</h2>
+            <div id="stats-content">
+                Loading...
+            </div>
+            <button id="stats-close-btn" class="confirm-btn no-btn" style="width: 100%; margin-top: 20px;">Close</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
